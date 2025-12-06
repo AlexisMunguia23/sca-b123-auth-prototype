@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Página de Inicio Segura{% endblock %}
+
+{% block content %}
+
+    <div class="auth-card home-card">
+        
+        <h2 class="card-title">Bienvenido al Prototipo SCA-B123</h2>
+        <p class="card-subtitle">Plataforma de Autenticación con Django y Docker.</p>
+        
+        {% if request.user.is_authenticated %}
+            <div class="welcome-message success authenticated-user">
+                <h3 class="success-heading">¡Acceso Confirmado!</h3>
+                <p>Estás conectado como **{{ request.user.email }}**.</p>
+                <p>Tu sesión de usuario está activa y segura. Desde aquí puedes gestionar las configuraciones de tu cuenta:</p>
+
+                <div class="action-links">
+                    <a href="{% url 'account_change_password' %}" class="btn btn-primary full-width-btn mb-10">Cambiar Contraseña</a>
+                    <a href="{% url 'account_logout' %}" class="btn btn-outline full-width-btn">Cerrar Sesión</a>
+                </div>
+            </div>
+
+        {% else %}
+            <div class="welcome-message info guest-user">
+                <h3 class="info-heading">Acceso Restringido</h3>
+                <p>Esta es la página de inicio. Para acceder a las funcionalidades de la aplicación, debes **iniciar sesión**.</p>
+                
+                <div class="action-links">
+                    <a href="{% url 'account_login' %}" class="btn btn-primary full-width-btn mb-10">Iniciar Sesión</a>
+                    <a href="{% url 'account_signup' %}" class="btn btn-secondary full-width-btn">Crear una Cuenta Nueva</a>
+                </div>
+            </div>
+            
+        {% endif %}
+    </div>
+
+{% endblock content %}

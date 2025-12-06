@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # 1. SERVICIO DE LA APLICACIÓN DJANGO
+  web:
+    # Construye la imagen usando el Dockerfile en el directorio actual
+    build: .
+    # Mapea el puerto 8000 del contenedor al puerto 8000 de tu máquina local
+    ports:
+      - "8000:8000"
+    # Mapea el código fuente local al contenedor (útil para desarrollo)
+    volumes:
+      - .:/app
+    # Define las variables de entorno para la configuración de Django
+    environment:
+      # Conexión a la DB (IMPORTANTE: Cambia las contraseñas por unas más seguras)
+      - DB_NAME=mydjangodb
+      - DB_USER=mydjangouser
+      - DB_PASSWORD=mypassword
+      - DB_HOST=db
+      - DB_PORT=5432
+      - SECRET_KEY=insecure-dev-key
+      - DEBUG=True
+    # Asegura que la DB se inicie antes de que la app intente conectarse
+    depends_on:
+      - db
+    # Comando para iniciar el servidor
+    command: python manage.py runserver 0.0.0.0:8000
+
+  # 2. SERVICIO DE LA BASE DE DATOS POSTGRESQL
+  db:
+    # Usa la imagen oficial de Postgres
+    image: postgres:14-alpine
+    # Define las variables de entorno que Postgres necesita
+    environment:
+      - POSTGRES_DB=mydjangodb
+      - POSTGRES_USER=mydjangouser
+      - POSTGRES_PASSWORD=mypassword
+    # Persistencia de datos
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+
+# 3. VOLÚMENES PERSISTENTES
+volumes:
+  postgres_data:

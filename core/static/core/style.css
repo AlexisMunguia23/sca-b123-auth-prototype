@@ -1,0 +1,506 @@
+/* Base y Tipografía */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #343a40;
+    margin: 0;
+    padding: 0;
+}
+
+/* Encabezado */
+.main-header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.main-header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+.main-header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+.main-header nav a:hover {
+    background-color: #0056b3;
+}
+
+/* Contenido Principal (donde va el contenido de las páginas) */
+.content-container {
+    padding: 40px;
+    max-width: 800px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Botones y Mensajes */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+    display: inline-block;
+    transition: background-color 0.3s;
+    text-decoration: none; /* Quita el subrayado de los botones */
+}
+.primary {
+    background-color: #28a745; 
+    color: white;
+}
+.secondary {
+    background-color: #6c757d; 
+    color: white;
+}
+.welcome-message {
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.info {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+/* Estilos de Formulario de Allauth (Mejoran la presentación) */
+.content-container form input[type="email"],
+.content-container form input[type="password"],
+.content-container form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+.content-container button[type="submit"],
+.content-container input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+}/* Base y Tipografía */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #343a40;
+    margin: 0;
+    padding: 0;
+}
+
+/* Encabezado */
+.main-header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.main-header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+.main-header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+.main-header nav a:hover {
+    background-color: #0056b3;
+}
+
+/* Contenido Principal (donde va el contenido de las páginas) */
+.content-container {
+    padding: 40px;
+    max-width: 800px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Botones y Mensajes */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+    display: inline-block;
+    transition: background-color 0.3s;
+    text-decoration: none; /* Quita el subrayado de los botones */
+}
+.primary {
+    background-color: #28a745; 
+    color: white;
+}
+.secondary {
+    background-color: #6c757d; 
+    color: white;
+}
+.welcome-message {
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.info {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+/* Estilos de Formulario de Allauth (Mejoran la presentación) */
+.content-container form input[type="email"],
+.content-container form input[type="password"],
+.content-container form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+.content-container button[type="submit"],
+.content-container input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* --- Estilos Específicos de Autenticación (Login/Signup) --- */
+
+/* Contenedor Principal de la Tarjeta */
+.auth-card {
+    max-width: 450px; /* Hace el formulario más angosto y centrado */
+    padding: 30px;
+}
+
+.auth-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #007bff;
+    font-weight: 300;
+}
+
+.form-description {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 25px;
+}
+
+/* Grupos de Campos del Formulario */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #495057;
+    font-size: 0.9em;
+}
+
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box; /* Incluye padding y border en el width */
+    font-size: 1em;
+}
+
+/* Estilo para los botones de ancho completo */
+.full-width-btn {
+    width: 100%;
+    margin-top: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* Enlace de Olvidaste Contraseña */
+.forgot-link {
+    display: block;
+    text-align: center;
+    font-size: 0.9em;
+    color: #007bff;
+    margin-top: 10px;
+}
+
+/* Prompt de Registro */
+.signup-prompt {
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 4px;
+    margin-top: 30px;
+    text-align: center;
+}
+.signup-prompt h3 {
+    color: #343a40;
+    margin-top: 0;
+}
+
+/* Mensajes de Error */
+.error-message {
+    color: #dc3545;
+    font-size: 0.8em;
+    margin-top: 5px;
+}
+
+/* Utilidades */
+.mt-20 { margin-top: 20px; }
+.text-center { text-align: center; }
+
+/* --- Base y Reset --- */
+:root {
+    --color-primary: #007bff;
+    --color-secondary: #6c757d;
+    --color-success: #28a745;
+    --color-light: #f8f9fa;
+    --color-dark: #343a40;
+    --color-white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* --- Encabezado (Header) --- */
+.main-header {
+    background-color: var(--color-white);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-bottom: 3px solid var(--color-primary);
+    padding: 10px 0;
+}
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+.logo a {
+    font-size: 1.8em;
+    color: var(--color-dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* --- Navegación (Nav) --- */
+.main-nav {
+    display: flex;
+    align-items: center;
+}
+.nav-link {
+    color: var(--color-dark);
+    text-decoration: none;
+    margin-right: 20px;
+    transition: color 0.3s;
+}
+.nav-link:hover {
+    color: var(--color-primary);
+}
+.auth-info {
+    font-size: 0.9em;
+    color: var(--color-secondary);
+    margin-right: 15px;
+}
+
+/* --- Botones --- */
+.btn {
+    padding: 8px 15px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    margin-left: 10px;
+    transition: all 0.3s;
+    font-size: 0.9em;
+}
+.btn-sm {
+    padding: 6px 12px;
+}
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+}
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+.btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* --- Contenido Principal (Main) --- */
+.main-content {
+    padding: 40px 0;
+    min-height: calc(100vh - 120px); /* Asegura que el contenido ocupe la mayor parte de la pantalla */
+}
+
+/* --- Pie de Página (Footer) --- */
+.main-footer {
+    background-color: var(--color-dark);
+    color: var(--color-secondary);
+    padding: 15px 0;
+    text-align: center;
+    font-size: 0.8em;
+}
+.main-footer p {
+    margin: 0;
+}
+
+/* --- Contenedor de Formulario (Para Login/Signup) --- */
+.auth-card {
+    max-width: 400px;
+    background: var(--color-white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: 30px auto; /* Centra el formulario */
+    border-top: 5px solid var(--color-success); /* Borde de color para toque profesional */
+}
+/* Estilos de formulario avanzados (como los que se usan en login.html mejorado) */
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.error-message {
+    color: #dc3545;
+    font-size: 0.8em;
+    margin-top: 5px;
+}
+.full-width-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* --- Estilos Específicos de la Página de Inicio (home.html) --- */
+
+.home-card {
+    text-align: center; /* Centra los elementos de la tarjeta de inicio */
+    padding: 40px;
+}
+.card-title {
+    color: var(--color-dark);
+    font-size: 2em;
+    font-weight: 300;
+    margin-bottom: 5px;
+}
+.card-subtitle {
+    color: var(--color-secondary);
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+/* Contenedores de Mensajes (welcome-message) */
+.welcome-message {
+    padding: 30px;
+    border-radius: 6px;
+    margin-top: 20px;
+}
+.success {
+    background-color: #e6f7e9; /* Tono de verde claro */
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+.info {
+    background-color: #fff3cd; /* Tono de amarillo claro */
+    border: 1px solid #ffeeba;
+    color: #856404;
+}
+
+/* Encabezados dentro de los Mensajes */
+.success-heading, .info-heading {
+    margin-top: 0;
+    font-size: 1.5em;
+    font-weight: 500;
+}
+
+/* Botones de Acción */
+.action-links {
+    margin-top: 25px;
+    display: flex; /* Alinea los botones uno debajo del otro */
+    flex-direction: column;
+    gap: 10px;
+}
+.full-width-btn {
+    width: 100%;
+    margin-left: 0 !important; /* Anula el margin-left que pusimos en el nav */
+}
+.mb-10 {
+    margin-bottom: 10px;
+}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<div class="auth-card content-container">
+    <h2 class="auth-title">Iniciar Sesión en SCA-B123</h2> 
+    
+    <div class="login-section">
+        <p class="form-description">
+            {% blocktrans %}Introduce tu email y contraseña para acceder a la plataforma.{% endblocktrans %}
+        </p> 
+
+        <form class="login-form" method="POST" action="{% url 'account_login' %}">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="error-message">
+                            {% for error in field.errors %}
+                                <span class="error">{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            {% if redirect_field_value %}
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+            {% endif %}
+            
+            <button class="btn primary full-width-btn" type="submit">
+                {% trans "Acceder a la Plataforma" %}
+            </button>
+            
+            <p class="mt-20 text-center">
+                <a class="forgot-link" href="{% url 'account_reset_password' %}">
+                    {% trans "¿Olvidaste tu contraseña?" %}
+                </a>
+            </p>
+        </form>
+    </div>
+    
+    <div class="signup-prompt">
+        <h3>¿Nuevo Usuario?</h3>
+        <p>Si aún no tienes una cuenta, puedes registrarte ahora. ¡Es rápido y fácil!</p>
+        <a href="{% url 'account_signup' %}" class="btn secondary full-width-btn">
+            {% trans "Crear una Cuenta Nueva" %}
+        </a>
+    </div>
+
+</div>
+{% endblock %}

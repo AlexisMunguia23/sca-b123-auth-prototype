@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}Cerrar Sesión{% endblock %}
+
+{% block content %}
+<div class="auth-card logout-card">
+    
+    <h2 class="auth-title danger-color">Advertencia de Seguridad</h2>
+    
+    <p class="text-center big-text">
+        {% trans '¿Estás completamente seguro que deseas cerrar tu sesión en el sistema SCA-B123?' %}
+    </p>
+
+    <p class="text-center security-note">
+        Si cierras sesión, perderás el acceso a las funciones de usuario.
+    </p>
+
+    <form method="post" action="{% url 'account_logout' %}" class="logout-form">
+      {% csrf_token %}
+      
+      {% if redirect_field %}
+      <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field }}"/>
+      {% endif %}
+      
+      <button type="submit" class="btn btn-danger full-width-btn">
+          {% trans 'Sí, Cerrar Sesión Ahora' %}
+      </button>
+
+      <a href="{% url 'home' %}" class="btn btn-outline full-width-btn mt-10">
+          {% trans 'Cancelar y Permanecer Conectado' %}
+      </a>
+      
+    </form>
+</div>
+{% endblock %}

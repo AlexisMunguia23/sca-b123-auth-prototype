@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}Registrarse{% endblock %}
+
+{% block content %}
+<div class="auth-card signup-card">
+    <h2 class="auth-title">Crear una Cuenta Nueva</h2> 
+    
+    <p class="form-description">
+        {% blocktrans %}Únete a nuestra plataforma. Completa los campos y obtén acceso instantáneo.{% endblocktrans %}
+    </p> 
+
+    <form class="signup-form" id="signup_form" method="post" action="{% url 'account_signup' %}">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="error-message">
+                        {% for error in field.errors %}
+                            <span class="error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if redirect_field %}
+        <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field }}" />
+        {% endif %}
+        
+        <button class="btn btn-primary full-width-btn" type="submit">
+            {% trans "Crear Cuenta" %}
+        </button>
+        
+        <p class="mt-20 text-center">
+            <a href="{% url 'account_login' %}" class="forgot-link">
+                {% trans "¿Ya tienes una cuenta? Acceder" %}
+            </a>
+        </p>
+    </form>
+</div>
+{% endblock %}
